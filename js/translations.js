@@ -33,7 +33,7 @@ const TRANSLATIONS = {
       degree1: {
         title: "Licenciatura en Sistemas de Información",
         institution: "Universidad Nacional del Nordeste",
-        period: "En curso",
+        period: "2021–2026",
         description:
           "Formación en Ingeniería de Software, Bases de Datos, Redes, Sistemas Operativos, Arquitectura de Computadoras.",
       },
@@ -202,7 +202,7 @@ const TRANSLATIONS = {
       degree1: {
         title: "Bachelor's Degree in Information Systems",
         institution: "Universidad Nacional del Nordeste",
-        period: "In progress",
+        period: "2021–2026",
         description: "Training in Software Engineering, Databases, Networks, Operating Systems, Computer Architecture.",
       },
       degree2: {
