@@ -65,20 +65,16 @@
           <span data-i18n="hero.locationFlag">🇦🇷</span>
         </p>
         <div class="social-links fade-in">
-          <button class="social-link contact-btn" onclick="openContactModal()">
-            <i data-lucide="mail"></i>
-            <span data-i18n="hero.contact">Contacto</span>
-          </button>
           <a href="https://github.com/RodrigoGonzalez78" class="social-link">
-            <i data-lucide="github"></i>
+            <i class="fab fa-github"></i>
             Github
           </a>
           <a href="https://www.linkedin.com/in/rodrigo-gonzalez-developer/" class="social-link">
-            <i data-lucide="linkedin"></i>
+            <i class="fab fa-linkedin"></i>
             LinkedIn
           </a>
           <a href="https://play.google.com/store/apps/dev?id=5093230411941529525&hl=es_AR" class="social-link">
-            <i data-lucide="play-square"></i>
+            <i class="fab fa-google-play"></i>
             PlayStore
           </a>
         </div>
@@ -285,7 +281,7 @@
             <div class="timeline-content">
               <h3 class="timeline-title">
                 <i data-lucide="building"></i>
-                <span data-i18n="experience.job1.title">Pasante en Desarrollo de Software</span>
+                <span data-i18n="experience.job1.title">Desarrollador de Software Junior</span>
               </h3>
               <h4 class="timeline-subtitle" data-i18n="experience.job1.company">CECONEA - Centro de Cómputos de la
                 Universidad Nacional del Nordeste</h4>
@@ -441,15 +437,24 @@
         <h2 class="section-title"><i data-lucide="folder-git-2"></i> <span data-i18n="projects.title">Proyectos</span>
         </h2>
         <div class="projects-grid">
-          <div class="project-card" data-id="project1">
+          <!-- Project 1 -->
+          <article class="project-card" data-id="project1">
             <div class="project-image">
               <img src="assets/images/home.png" alt="MountainTech E-commerce">
+              <span class="project-gallery-badge">
+                <i class="fas fa-images"></i>
+                <span data-i18n="projects.viewGallery">Ver galería</span>
+              </span>
             </div>
             <div class="project-content">
+              <div class="project-header">
+                <span class="project-category" data-i18n="projects.project1.category">Web Full-Stack</span>
+                <span class="project-index">01</span>
+              </div>
               <h3 class="project-title" data-i18n="projects.project1.title">MountainTech - Ecommerce de Hardware</h3>
               <p class="project-description" data-i18n="projects.project1.description">Tienda venta de componentes de
                 computadora. Hecha completamente con Golang,
-                HTML, CSS, Bootstrap. Utilizando el sistema de renderisado de plantillas en el Servidor de Golang y
+                HTML, CSS, Bootstrap. Utilizando el sistema de renderizado de plantillas en el Servidor de Golang y
                 PostgreSQL para almacenar los datos.</p>
               <div class="project-techs">
                 <span class="tech-badge">Golang</span>
@@ -458,25 +463,38 @@
                 <span class="tech-badge">CSS</span>
                 <span class="tech-badge">JWT</span>
               </div>
-              <a href="https://github.com/RodrigoGonzalez78/microservicios_task_managment" class="project-btn"
-                target="_blank">
-                <i data-lucide="code"></i> <span data-i18n="projects.viewCode">Ver código</span>
-              </a>
+              <div class="project-actions">
+                <button type="button" class="project-btn project-btn-primary">
+                  <i class="fas fa-images"></i> <span data-i18n="projects.viewGallery">Ver galería</span>
+                </button>
+                <a href="https://github.com/RodrigoGonzalez78/microservicios_task_managment" class="project-btn"
+                  target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-github"></i> <span data-i18n="projects.viewCode">Ver código</span>
+                </a>
+              </div>
             </div>
-          </div>
+          </article>
 
           <!-- Project 4 -->
-          <div class="project-card" data-id="project4">
+          <article class="project-card" data-id="project4">
             <div class="project-image">
               <img src="assets/images/event_app/general.png" alt="Event Management App">
+              <span class="project-gallery-badge">
+                <i class="fas fa-images"></i>
+                <span data-i18n="projects.viewGallery">Ver galería</span>
+              </span>
             </div>
             <div class="project-content">
+              <div class="project-header">
+                <span class="project-category" data-i18n="projects.project4.category">Android + Backend</span>
+                <span class="project-index">02</span>
+              </div>
               <h3 class="project-title" data-i18n="projects.project4.title">Event Manager</h3>
               <p class="project-description" data-i18n="projects.project4.description">
                 Aplicación móvil nativa para Android desarrollada con Clean Architecture. Permite crear, editar y
                 gestionar eventos, agregar organizadores, tipos de tickets, generar tickets con códigos QR,
                 pagos integrados con Mercado Pago, notificaciones push con Firebase, notificaciones por email con
-                Resend, geolocalización y más.<br>
+                Resend, geolocalización y más.
                 El backend fue desarrollado con Golang usando GORM, PostgreSQL, Swagger, procedimientos almacenados,
                 transacciones y SeaweedFS para almacenamiento de imágenes. Todo está containerizado con Docker.
               </p>
@@ -496,30 +514,41 @@
                 <span class="tech-badge">Maps</span>
                 <span class="tech-badge">Clean Architecture</span>
               </div>
-              <a href="https://api.rodr1ck.pro/api/docs/" class="project-btn" target="_blank">
-                <i data-lucide="external-link"></i> <span data-i18n="projects.visitApi">Visitar API</span>
-              </a>
-              <a href="https://play.google.com/store/apps/details?id=com.rocketstudio99.event_horizon"
-                class="project-btn" target="_blank">
-                <i data-lucide="external-link"></i> <span data-i18n="projects.viewPlayStore">Ver en Play Store</span>
-              </a>
+              <div class="project-actions">
+                <button type="button" class="project-btn project-btn-primary">
+                  <i class="fas fa-images"></i> <span data-i18n="projects.viewGallery">Ver galería</span>
+                </button>
+                <a href="https://api.rodr1ck.pro/api/docs/" class="project-btn" target="_blank"
+                  rel="noopener noreferrer">
+                  <i data-lucide="external-link"></i> <span data-i18n="projects.visitApi">Visitar API</span>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.rocketstudio99.event_horizon"
+                  class="project-btn" target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-google-play"></i> <span data-i18n="projects.viewPlayStore">Ver en Play Store</span>
+                </a>
+              </div>
             </div>
-          </div>
-
+          </article>
 
           <!-- Project 6 -->
-          <div class="project-card" data-id="project6">
+          <article class="project-card" data-id="project6">
             <div class="project-image">
               <img src="assets/images/gestion.png" alt="Gestor de Gastos">
+              <span class="project-gallery-badge">
+                <i class="fas fa-images"></i>
+                <span data-i18n="projects.viewGallery">Ver galería</span>
+              </span>
             </div>
             <div class="project-content">
+              <div class="project-header">
+                <span class="project-category" data-i18n="projects.project6.category">Android Nativo</span>
+                <span class="project-index">03</span>
+              </div>
               <h3 class="project-title" data-i18n="projects.project6.title">Gestor de Gastos</h3>
               <p class="project-description" data-i18n="projects.project6.description">
-                Aplicación móvil desarrollada en <strong>Kotlin</strong> utilizando <strong>Android Nativo</strong> con
-                <strong>Jetpack Compose</strong>, orientada a facilitar el control de tus finanzas personales.
-                Implementa una <strong>Clean Architecture</strong> con patrón <strong>Repository</strong>, navegación
-                segura, persistencia local con <strong>Room</strong> e inyección de dependencias mediante
-                <strong>Hilt</strong>.
+                Aplicación móvil desarrollada en Kotlin utilizando Android Nativo con Jetpack Compose, orientada a
+                facilitar el control de tus finanzas personales. Implementa Clean Architecture con patrón Repository,
+                navegación segura, persistencia local con Room e inyección de dependencias mediante Hilt.
               </p>
               <div class="project-techs">
                 <span class="tech-badge">Android</span>
@@ -531,15 +560,21 @@
                 <span class="tech-badge">Clean Architecture</span>
                 <span class="tech-badge">Jetpack Compose</span>
               </div>
-              <a href="https://github.com/RodrigoGonzalez78/GestorDeGastos" class="project-btn" target="_blank">
-                <i data-lucide="code"></i> <span data-i18n="projects.viewCode">Ver código</span>
-              </a>
-              <a href="https://play.google.com/store/apps/details?id=com.rocketstudio99.gestor_de_gastos&hl=es_AR"
-                class="project-btn" target="_blank">
-                <i data-lucide="external-link"></i> <span data-i18n="projects.viewPlayStore">Ver en Play Store</span>
-              </a>
+              <div class="project-actions">
+                <button type="button" class="project-btn project-btn-primary">
+                  <i class="fas fa-images"></i> <span data-i18n="projects.viewGallery">Ver galería</span>
+                </button>
+                <a href="https://github.com/RodrigoGonzalez78/GestorDeGastos" class="project-btn" target="_blank"
+                  rel="noopener noreferrer">
+                  <i class="fab fa-github"></i> <span data-i18n="projects.viewCode">Ver código</span>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.rocketstudio99.gestor_de_gastos&hl=es_AR"
+                  class="project-btn" target="_blank" rel="noopener noreferrer">
+                  <i class="fab fa-google-play"></i> <span data-i18n="projects.viewPlayStore">Ver en Play Store</span>
+                </a>
+              </div>
             </div>
-          </div>
+          </article>
         </div>
       </div>
     </section>
@@ -550,15 +585,15 @@
       <p data-i18n="footer.copyright">&copy; 2025 Rodrigo González</p>
       <div class="footer-links">
         <a href="https://www.linkedin.com/in/rodrigo-gonzalez-developer/" class="footer-link">
-          <i data-lucide="linkedin"></i>
+          <i class="fab fa-linkedin"></i>
           LinkedIn
         </a>
         <a href="https://github.com/RodrigoGonzalez78" class="footer-link">
-          <i data-lucide="github"></i>
+          <i class="fab fa-github"></i>
           GitHub
         </a>
         <a href="#" class="footer-link">
-          <i data-lucide="play-square"></i>
+          <i class="fab fa-google-play"></i>
           PlayStore
         </a>
       </div>
@@ -569,46 +604,6 @@
     <div class="modal-content">
       <span class="close-modal"><i data-lucide="x"></i></span>
       <div id="modal-body"></div>
-    </div>
-  </div>
-
-  <div id="contactModal" class="contact-modal">
-    <div class="contact-modal-content">
-      <button class="close-modal" onclick="closeContactModal()">
-        <i data-lucide="x"></i>
-      </button>
-
-      <h2 class="contact-form-title">
-        <i data-lucide="mail"></i>
-        <span data-i18n="contact.title">Contáctame</span>
-      </h2>
-
-      <form id="contactForm" class="contact-form">
-        <div class="form-group">
-          <label for="name" class="form-label" data-i18n="contact.name">Nombre completo</label>
-          <input type="text" id="name" name="name" class="form-input" required
-            data-i18n-placeholder="contact.namePlaceholder">
-        </div>
-
-        <div class="form-group">
-          <label for="email" class="form-label" data-i18n="contact.email">Correo electrónico</label>
-          <input type="email" id="email" name="email" class="form-input" required
-            data-i18n-placeholder="contact.emailPlaceholder">
-        </div>
-
-        <div class="form-group">
-          <label for="message" class="form-label" data-i18n="contact.message">Mensaje</label>
-          <textarea id="message" name="message" class="form-textarea" required
-            data-i18n-placeholder="contact.messagePlaceholder"></textarea>
-        </div>
-
-        <button type="submit" class="submit-btn" id="submitBtn">
-          <i data-lucide="send" id="submitIcon"></i>
-          <span data-i18n="contact.send">Enviar mensaje</span>
-        </button>
-
-        <div id="messageContainer"></div>
-      </form>
     </div>
   </div>
 

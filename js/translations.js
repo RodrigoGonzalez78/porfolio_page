@@ -18,7 +18,6 @@ const TRANSLATIONS = {
       locationPrefix: "de",
       location: "Corrientes, Argentina",
       locationFlag: "🇦🇷",
-      contact: "Contacto",
     },
     about: {
       title: "Mas sobre mí",
@@ -55,7 +54,7 @@ const TRANSLATIONS = {
     experience: {
       title: "Experiencia",
       job1: {
-        title: "Pasante en Desarrollo de Software",
+        title: "Desarrollador de Software Junior",
         company: "CECONEA - Centro de Cómputos de la Universidad Nacional del Nordeste",
         period: "Enero 2026 - Actualidad",
         description: "Desarrollo de soluciones de inteligencia artificial aplicadas al procesamiento de documentos. Implementación de modelos de reconocimiento óptico de caracteres (OCR), procesamiento de lenguaje natural (NLP), técnicas de anonimización de datos sensibles y sistemas RAG con embeddings y bases vectoriales, utilizando Python y modelos de lenguaje (LLM).",
@@ -95,13 +94,15 @@ const TRANSLATIONS = {
     },
     projects: {
       title: "Proyectos",
+      viewGallery: "Ver galería",
       viewCode: "Ver código",
       viewPlayStore: "Ver en Play Store",
       visitApi: "Visitar API",
       project1: {
+        category: "Web Full-Stack",
         title: "MountainTech - Ecommerce de Hardware",
         description:
-          "Tienda venta de componentes de computadora. Hecha completamente con Golang, HTML, CSS, Bootstrap. Utilizando el sistema de renderisado de plantillas en el Servidor de Golang y PostgreSQL para almacenar los datos.",
+          "Tienda venta de componentes de computadora. Hecha completamente con Golang, HTML, CSS, Bootstrap. Utilizando el sistema de renderizado de plantillas en el Servidor de Golang y PostgreSQL para almacenar los datos.",
         features: [
           "Catálogo de productos con filtros y búsqueda",
           "Carrito de compras",
@@ -116,6 +117,7 @@ const TRANSLATIONS = {
       },
 
       project4: {
+        category: "Android + Backend",
         title: "Event Manager",
         description:
           "Aplicación móvil nativa para Android con arquitectura limpia. Permite crear, editar y gestionar eventos, organizadores, tipos de tickets, validación con códigos QR, pagos con Mercado Pago, notificaciones push con Firebase, notificaciones por email con Resend y mapas. El backend está hecho en Golang, usando GORM, PostgreSQL, Swagger, SeaweedFS y Docker.",
@@ -133,6 +135,7 @@ const TRANSLATIONS = {
       },
 
       project6: {
+        category: "Android Nativo",
         title: "Gestor de Gastos",
         description:
           "Aplicación móvil desarrollada en Kotlin con Android Nativo utilizando Jetpack Compose. Permite gestionar los ingresos y gastos personales con una arquitectura robusta y moderna.",
@@ -147,22 +150,6 @@ const TRANSLATIONS = {
           "Interfaz moderna con Jetpack Compose",
         ],
       },
-    },
-    contact: {
-      title: "Contáctame",
-      name: "Nombre completo",
-      namePlaceholder: "Tu nombre completo",
-      email: "Correo electrónico",
-      emailPlaceholder: "tu@email.com",
-      message: "Mensaje",
-      messagePlaceholder: "Cuéntame sobre tu proyecto o consulta...",
-      send: "Enviar mensaje",
-      sending: "Enviando...",
-      success: "¡Mensaje enviado exitosamente! Me pondré en contacto contigo pronto.",
-      error: "Error al enviar el mensaje. Inténtalo de nuevo.",
-      errorConnection: "Error al enviar el mensaje. Verifica tu conexión e inténtalo de nuevo.",
-      errorRequired: "Por favor, completa todos los campos.",
-      errorEmail: "Por favor, ingresa un correo electrónico válido.",
     },
     modal: {
       features: "Características",
@@ -187,7 +174,6 @@ const TRANSLATIONS = {
       locationPrefix: "from",
       location: "Corrientes, Argentina",
       locationFlag: "🇦🇷",
-      contact: "Contact",
     },
     about: {
       title: "More about me",
@@ -222,7 +208,7 @@ const TRANSLATIONS = {
     experience: {
       title: "Experience",
       job1: {
-        title: "Software Development Intern",
+        title: "Junior Software Developer",
         company: "CECONEA - Computing Center of the Universidad Nacional del Nordeste",
         period: "January 2026 - Present",
         description: "Development of artificial intelligence solutions applied to document processing. Implementation of optical character recognition (OCR) models, natural language processing (NLP), sensitive data anonymization techniques, and RAG systems with embeddings and vector databases, using Python and large language models (LLM).",
@@ -261,10 +247,12 @@ const TRANSLATIONS = {
     },
     projects: {
       title: "Projects",
+      viewGallery: "View gallery",
       viewCode: "View code",
       viewPlayStore: "View on Play Store",
       visitApi: "Visit API",
       project1: {
+        category: "Full-Stack Web",
         title: "MountainTech - Hardware Ecommerce",
         description:
           "Computer components sales store. Made completely with Golang, HTML, CSS, Bootstrap. Using the template rendering system on the Golang Server and PostgreSQL to store the data.",
@@ -282,6 +270,7 @@ const TRANSLATIONS = {
       },
 
       project4: {
+        category: "Android + Backend",
         title: "Event Manager",
         description:
           "A native Android mobile application with Clean Architecture. It allows creation and management of events, organizers, ticket types, QR validation, Mercado Pago payments, push notifications with Firebase, email notifications with Resend, and maps. The backend is built in Golang using GORM, PostgreSQL, Swagger, SeaweedFS and Docker.",
@@ -300,6 +289,7 @@ const TRANSLATIONS = {
 
 
       project6: {
+        category: "Native Android",
         title: "Expense Manager",
         description:
           "Mobile application developed in Kotlin using Android Native with Jetpack Compose. It helps manage personal income and expenses with a robust and modern architecture.",
@@ -315,22 +305,6 @@ const TRANSLATIONS = {
         ],
       },
 
-    },
-    contact: {
-      title: "Contact me",
-      name: "Full name",
-      namePlaceholder: "Your full name",
-      email: "Email address",
-      emailPlaceholder: "your@email.com",
-      message: "Message",
-      messagePlaceholder: "Tell me about your project or inquiry...",
-      send: "Send message",
-      sending: "Sending...",
-      success: "Message sent successfully! I'll get in touch with you soon.",
-      error: "Error sending message. Please try again.",
-      errorConnection: "Error sending message. Check your connection and try again.",
-      errorRequired: "Please fill in all fields.",
-      errorEmail: "Please enter a valid email address.",
     },
     modal: {
       features: "Features",

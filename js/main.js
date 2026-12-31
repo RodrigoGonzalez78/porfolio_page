@@ -108,21 +108,6 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   })
 
-  // Initialize Swiper for project images
-  const swiper = new Swiper(".swiper", {
-    slidesPerView: 1,
-    spaceBetween: 30,
-    loop: true,
-    pagination: {
-      el: ".swiper-pagination",
-      clickable: true,
-    },
-    navigation: {
-      nextEl: ".swiper-button-next",
-      prevEl: ".swiper-button-prev",
-    },
-  })
-
   // Animate timeline items on scroll
   const timelineItems = document.querySelectorAll(".timeline-item")
 
@@ -146,6 +131,27 @@ document.addEventListener("DOMContentLoaded", () => {
   const modal = document.getElementById("project-modal")
   const modalBody = document.getElementById("modal-body")
   const closeModal = document.querySelector(".close-modal")
+  let activeModalSwiper = null
+
+  const hideProjectModal = () => {
+    if (!modal || !modal.classList.contains("show")) return
+    modal.classList.remove("show")
+    setTimeout(() => {
+      modal.style.display = "none"
+      document.body.style.overflow = "auto"
+      if (activeModalSwiper) {
+        activeModalSwiper.destroy(true, true)
+        activeModalSwiper = null
+      }
+    }, 300)
+  }
+
+  // Prevent clicking external links inside cards from opening the modal
+  document.querySelectorAll(".project-card a").forEach((link) => {
+    link.addEventListener("click", (e) => {
+      e.stopPropagation()
+    })
+  })
 
   // Open modal with project details
   projectCards.forEach((card) => {
@@ -154,7 +160,22 @@ document.addEventListener("DOMContentLoaded", () => {
       const project = window.projectDetails ? window.projectDetails[projectId] : null
 
       if (project) {
+        const actionsHtml = project.links && project.links.length
+          ? `<div class="modal-actions">
+              ${project.links
+                .map(
+                  (link) => `
+                <a href="${link.url}" class="project-btn" target="_blank" rel="noopener noreferrer">
+                  ${link.iconHtml} <span>${link.label}</span>
+                </a>
+              `,
+                )
+                .join("")}
+            </div>`
+          : ""
+
         const content = `
+          ${project.category ? `<span class="project-category">${project.category}</span>` : ""}
           <h2 class="modal-title">${project.title}</h2>
           <p class="modal-description">${project.description}</p>
           
@@ -175,33 +196,42 @@ document.addEventListener("DOMContentLoaded", () => {
             <div class="swiper-button-next"></div>
           </div>
           
-          <h3>${window.i18n ? window.i18n.t("modal.features") : "Características"}</h3>
+          <h3 class="modal-section-title">${window.i18n ? window.i18n.t("modal.features") : "Características"}</h3>
           <ul class="modal-features">
             ${project.features.map((feature) => `<li>${feature}</li>`).join("")}
           </ul>
           
-          <h3>${window.i18n ? window.i18n.t("modal.technologies") : "Tecnologías"}</h3>
+          <h3 class="modal-section-title">${window.i18n ? window.i18n.t("modal.technologies") : "Tecnologías"}</h3>
           <div class="modal-techs">
             ${project.technologies.map((tech) => `<span class="tech-badge">${tech}</span>`).join("")}
           </div>
+          ${actionsHtml}
         `
 
         modalBody.innerHTML = content
         modal.style.display = "block"
         document.body.style.overflow = "hidden"
 
+        if (typeof lucide !== "undefined") {
+          lucide.createIcons()
+        }
+
+        if (activeModalSwiper) {
+          activeModalSwiper.destroy(true, true)
+        }
+
         // Initialize Swiper for the new modal content
-        new Swiper(".swiper", {
+        activeModalSwiper = new Swiper("#project-modal .swiper", {
           slidesPerView: 1,
           spaceBetween: 30,
           loop: true,
           pagination: {
-            el: ".swiper-pagination",
+            el: "#project-modal .swiper-pagination",
             clickable: true,
           },
           navigation: {
-            nextEl: ".swiper-button-next",
-            prevEl: ".swiper-button-prev",
+            nextEl: "#project-modal .swiper-button-next",
+            prevEl: "#project-modal .swiper-button-prev",
           },
         })
 
@@ -214,23 +244,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Close modal
   if (closeModal) {
-    closeModal.addEventListener("click", () => {
-      modal.classList.remove("show")
-      setTimeout(() => {
-        modal.style.display = "none"
-        document.body.style.overflow = "auto"
-      }, 300)
-    })
+    closeModal.addEventListener("click", hideProjectModal)
   }
 
   // Close modal when clicking outside
   window.addEventListener("click", (e) => {
     if (e.target === modal) {
-      modal.classList.remove("show")
-      setTimeout(() => {
-        modal.style.display = "none"
-        document.body.style.overflow = "auto"
-      }, 300)
+      hideProjectModal()
+    }
+  })
+
+  // Close modal with Escape key
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      hideProjectModal()
     }
   })
 
@@ -254,287 +281,3 @@ document.addEventListener("DOMContentLoaded", () => {
     })
   })
 })
-
-// ===================================
-// CONTACT FORM FUNCTIONALITY
-// ===================================
-
-/**
- * Inicializa toda la funcionalidad del formulario de contacto
- */
-function initContactForm() {
-  // Initialize Lucide icons
-  if (typeof lucide !== "undefined") {
-    lucide.createIcons()
-  }
-
-  // Setup event listeners
-  setupContactModalEvents()
-  setupFormSubmission()
-  setupFormAnimations()
-}
-
-/**
- * Configura los eventos del modal de contacto
- */
-function setupContactModalEvents() {
-  const modal = document.getElementById("contactModal")
-
-  if (!modal) return
-
-  // Close modal when clicking outside
-  modal.addEventListener("click", function (e) {
-    if (e.target === this) {
-      closeContactModal()
-    }
-  })
-
-  // Close modal with Escape key
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") {
-      closeContactModal()
-    }
-  })
-}
-
-/**
- * Abre el modal de contacto
- */
-function openContactModal() {
-  const modal = document.getElementById("contactModal")
-  if (modal) {
-    modal.classList.add("active")
-    document.body.style.overflow = "hidden"
-  }
-}
-
-/**
- * Cierra el modal de contacto
- */
-function closeContactModal() {
-  const modal = document.getElementById("contactModal")
-  if (modal) {
-    modal.classList.remove("active")
-    document.body.style.overflow = "auto"
-
-    // Reset form and messages
-    const form = document.getElementById("contactForm")
-    const messageContainer = document.getElementById("messageContainer")
-
-    if (form) form.reset()
-    if (messageContainer) messageContainer.innerHTML = ""
-  }
-}
-
-/**
- * Configura el manejo del envío del formulario
- */
-function setupFormSubmission() {
-  const form = document.getElementById("contactForm")
-
-  if (!form) return
-
-  form.addEventListener("submit", async (e) => {
-    e.preventDefault()
-    await handleFormSubmit()
-  })
-}
-
-/**
- * Maneja el envío del formulario
- */
-async function handleFormSubmit() {
-  const submitBtn = document.getElementById("submitBtn")
-  const messageContainer = document.getElementById("messageContainer")
-
-  // Get form data
-  const formData = getFormData()
-
-  // Validate form
-  const validation = validateForm(formData)
-  if (!validation.isValid) {
-    showMessage(validation.message, "error")
-    return
-  }
-
-  // Show loading state
-  setLoadingState(true)
-
-  try {
-    const response = await fetch("https://contact-me.rodr1ck.pro/contact", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify(formData),
-    })
-
-    if (response.ok) {
-      const successMessage = window.i18n
-        ? window.i18n.t("contact.success")
-        : "¡Mensaje enviado exitosamente! Me pondré en contacto contigo pronto."
-      showMessage(successMessage, "success")
-      document.getElementById("contactForm").reset()
-    } else {
-      const errorData = await response.json()
-      const errorMessage = window.i18n
-        ? window.i18n.t("contact.error")
-        : "Error al enviar el mensaje. Inténtalo de nuevo."
-      showMessage(errorData.message || errorMessage, "error")
-    }
-  } catch (error) {
-    console.error("Error:", error)
-    const errorMessage = window.i18n
-      ? window.i18n.t("contact.errorConnection")
-      : "Error al enviar el mensaje. Verifica tu conexión e inténtalo de nuevo."
-    showMessage(errorMessage, "error")
-  } finally {
-    setLoadingState(false)
-  }
-}
-
-/**
- * Obtiene los datos del formulario
- * @returns {Object} Datos del formulario
- */
-function getFormData() {
-  return {
-    name: getValue("name"),
-    email: getValue("email"),
-    message: getValue("message"),
-  }
-}
-
-/**
- * Obtiene el valor de un campo por ID
- * @param {string} id - ID del campo
- * @returns {string} Valor del campo
- */
-function getValue(id) {
-  const element = document.getElementById(id)
-  return element ? element.value.trim() : ""
-}
-
-/**
- * Valida los datos del formulario
- * @param {Object} formData - Datos del formulario
- * @returns {Object} Resultado de la validación
- */
-function validateForm(formData) {
-  // Check required fields
-  if (!formData.name || !formData.email || !formData.message) {
-    const message = window.i18n ? window.i18n.t("contact.errorRequired") : "Por favor, completa todos los campos."
-    return {
-      isValid: false,
-      message: message,
-    }
-  }
-
-  // Email validation
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!emailRegex.test(formData.email)) {
-    const message = window.i18n
-      ? window.i18n.t("contact.errorEmail")
-      : "Por favor, ingresa un correo electrónico válido."
-    return {
-      isValid: false,
-      message: message,
-    }
-  }
-
-  return { isValid: true }
-}
-
-/**
- * Establece el estado de carga del botón de envío
- * @param {boolean} loading - Si está cargando o no
- */
-function setLoadingState(loading) {
-  const submitBtn = document.getElementById("submitBtn")
-
-  if (!submitBtn) return
-
-  if (loading) {
-    submitBtn.disabled = true
-    const loadingText = window.i18n ? window.i18n.t("contact.sending") : "Enviando..."
-    submitBtn.innerHTML = `<i data-lucide="loader-2" class="loading"></i> ${loadingText}`
-  } else {
-    submitBtn.disabled = false
-    const sendText = window.i18n ? window.i18n.t("contact.send") : "Enviar mensaje"
-    submitBtn.innerHTML = `<i data-lucide="send"></i> ${sendText}`
-  }
-
-  // Refresh icons
-  if (typeof lucide !== "undefined") {
-    lucide.createIcons()
-  }
-}
-
-/**
- * Muestra un mensaje al usuario
- * @param {string} text - Texto del mensaje
- * @param {string} type - Tipo de mensaje ('success' o 'error')
- */
-function showMessage(text, type) {
-  const messageContainer = document.getElementById("messageContainer")
-
-  if (!messageContainer) return
-
-  const iconName = type === "success" ? "check-circle" : "alert-circle"
-
-  messageContainer.innerHTML = `
-    <div class="message ${type}">
-        <i data-lucide="${iconName}"></i>
-        ${text}
-    </div>
-  `
-
-  // Refresh icons
-  if (typeof lucide !== "undefined") {
-    lucide.createIcons()
-  }
-
-  // Auto-hide after 5 seconds
-  setTimeout(() => {
-    messageContainer.innerHTML = ""
-  }, 5000)
-}
-
-/**
- * Configura las animaciones de los campos del formulario
- */
-function setupFormAnimations() {
-  const inputs = document.querySelectorAll(".form-input, .form-textarea")
-
-  inputs.forEach((input) => {
-    input.addEventListener("focus", function () {
-      if (this.parentElement) {
-        this.parentElement.style.transform = "translateY(-2px)"
-      }
-    })
-
-    input.addEventListener("blur", function () {
-      if (this.parentElement) {
-        this.parentElement.style.transform = "translateY(0)"
-      }
-    })
-  })
-}
-
-// ===================================
-// INITIALIZATION
-// ===================================
-
-/**
- * Inicializa el formulario de contacto cuando el DOM esté listo
- */
-function initContactFormOnReady() {
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initContactForm)
-  } else {
-    initContactForm()
-  }
-}
-
-// Auto-initialize
-initContactFormOnReady()
